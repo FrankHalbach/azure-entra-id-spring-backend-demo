@@ -7,21 +7,21 @@ spring:
       active-directory:
         enabled: true
 #        profile:
-#          tenant-id: 41f868c4-823e-43f0-9600-3b9f9b782f3b
+#          tenant-id: ${AZURE_TENANT_ID}
         credential:
-          client-id: 6a3ff058-6ade-4773-a7f3-77d4ea175d4e # backend-client-id
-        app-id-uri: api://6a3ff058-6ade-4773-a7f3-77d4ea175d4e # https://frankhalbachgmail.onmicrosoft.com/259a9b44-8c55-4d19-9f6c-3711c958da24
+          client-id: ${AZURE_BACKEND_CLIENT_ID} # backend-client-id
+        app-id-uri: api://${AZURE_BACKEND_CLIENT_ID}
 
   frontend:
     azure-ad:
-      tenant-id: 41f868c4-823e-43f0-9600-3b9f9b782f3b
-      client-id: f8d5c704-5f76-4451-8ae9-0168ce716835 # frontend-client-id
+      tenant-id: ${AZURE_TENANT_ID}
+      client-id: ${AZURE_FRONTEND_CLIENT_ID} # frontend-client-id
       redirect-uri: http://localhost:3000
-      authority: https://login.microsoftonline.com/41f868c4-823e-43f0-9600-3b9f9b782f3b
+      authority: https://login.microsoftonline.com/${AZURE_TENANT_ID}
       graph-scopes:
         - User.Read
 #        - openid
 #        - profile
 #        - email
       api-scopes:
-        - api://6a3ff058-6ade-4773-a7f3-77d4ea175d4e/access_as_user  # https://frankhalbachgmail.onmicrosoft.com/6a3ff058-6ade-4773-a7f3-77d4ea175d4e/access_as_user
+        - api://${AZURE_BACKEND_CLIENT_ID}/access_as_user
