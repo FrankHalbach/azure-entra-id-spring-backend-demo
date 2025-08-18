@@ -1,5 +1,6 @@
 package com.example.demo
 
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.annotation.Order
@@ -14,7 +15,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource
 
 @Configuration
 @EnableWebSecurity
-class SecurityConfig {
+class SecurityConfig() {
 
     @Bean
     @Order(1)
@@ -40,12 +41,20 @@ class SecurityConfig {
             .build()
     }
 
+    @Value("\${cors.allowed.origin.patterns}")
+    private lateinit var allowedOriginPatterns: String
 
 
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
+
         val configuration = CorsConfiguration()
-        configuration.allowedOriginPatterns = listOf("http://localhost:3000", "https://your-frontend-domain.com")
+
+        val origins = allowedOriginPatterns.split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+
+        configuration.allowedOriginPatterns = origins
         configuration.allowedMethods = listOf("GET", "POST", "PUT", "DELETE", "OPTIONS")
         configuration.allowedHeaders = listOf("*")
         configuration.allowCredentials = true

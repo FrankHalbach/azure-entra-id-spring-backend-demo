@@ -16,12 +16,14 @@ spring:
     azure-ad:
       tenant-id: ${AZURE_TENANT_ID}
       client-id: ${AZURE_FRONTEND_CLIENT_ID} # frontend-client-id
-      redirect-uri: http://localhost:3000
+      redirect-uri: ${CORS_ALLOWED_ORIGIN_PATTERNS}
       authority: https://login.microsoftonline.com/${AZURE_TENANT_ID}
       graph-scopes:
         - User.Read
-#        - openid
-#        - profile
-#        - email
       api-scopes:
         - api://${AZURE_BACKEND_CLIENT_ID}/access_as_user
+
+cors:
+  allowed:
+    origin:
+      patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS}

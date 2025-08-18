@@ -31,9 +31,13 @@ class ApiController {
     )
     fun getUserProfile(@AuthenticationPrincipal jwt: Jwt): ResponseEntity<ApiResponse<UserProfile>> {
         val profile = UserProfile(
-            id = jwt.getClaimAsString("sub") ?: jwt.getClaimAsString("oid") ?: "unknown",
-            name = jwt.getClaimAsString("name") ?: jwt.getClaimAsString("preferred_username") ?: "Unknown User",
-            email = jwt.getClaimAsString("email") ?: jwt.getClaimAsString("preferred_username") ?: "no-email",
+            id = jwt.getClaimAsString("oid") ?: "unknown",
+            name = jwt.getClaimAsString("name") ?: "Unknown User",
+            uniqueName = jwt.getClaimAsString("unique_name") ?: "Unknown unique name",
+            upn = jwt.getClaimAsString("upn") ?: "Unknown upn",
+            familyName = jwt.getClaimAsString("family_name") ?: "Unknown Family Name",
+            givenName = jwt.getClaimAsString("given_name") ?: "Unknown given name",
+            email = jwt.getClaimAsString("email") ?: "no-email",
             roles = jwt.getClaimAsStringList("roles") ?: emptyList(),
             clientId = jwt.getClaimAsString("appid"),
             tenantId = jwt.getClaimAsString("tid")

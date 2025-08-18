@@ -3,6 +3,10 @@ package com.example.demo
 data class UserProfile(
     val id: String,
     val name: String,
+    val uniqueName: String,
+    val upn: String,
+    val givenName: String,
+    val familyName: String,
     val email: String,
     val roles: List<String> = emptyList(),
     val clientId:String,
