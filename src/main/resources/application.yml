@@ -27,3 +27,11 @@ cors:
   allowed:
     origin:
       patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS}
+
+# SpringDoc configuration
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: ${AZURE_FRONTEND_CLIENT_ID}  # this is required to read the client-id into the swagger-ui login form
+
+
